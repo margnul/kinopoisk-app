@@ -4,6 +4,10 @@
 
 Необходимо разработать веб-приложение для поиска фильмов, просмотра информации о них и составления персональных списков. Приложение должно использовать [The Movie Database (TMDb) API](https://developer.themoviedb.org/docs/getting-started).
 
+## Разработка
+
+Запросы к API могут падать с ошибкой, так как TMDb не работает в 🇷🇺. Используй VPN при разработке или настрой [proxy](https://github.com/search?q=tmdb%20proxy&type=repositories) сервер.
+
 ## Требования
 
 ### Основные страницы:
@@ -13,15 +17,15 @@
     - Поисковая строка (использовать [`/search/multi`](https://developer.themoviedb.org/reference/search-multi))
 
 2. **Страница фильма**
-    - Детальная информация о фильме (постер, название, описание, рейтинг, дата выхода, жанры, бюджет и т.д.)
+    - Детальная информация о фильме (постер, название, описание, рейтинг, дата выхода, жанры, бюджет и т.д., использовать [`/movie/{movie_id}`](https://developer.themoviedb.org/reference/movie-details))
     - Актёрский состав (использовать [`/movie/{movie_id}/credits`](https://developer.themoviedb.org/reference/movie-credits))
     - Похожие фильмы (использовать [`/movie/{movie_id}/similar`](https://developer.themoviedb.org/reference/movie-similar))
     - Трейлеры (использовать [`/movie/{movie_id}/videos`](https://developer.themoviedb.org/reference/movie-videos))
-    - Рецензии (использовать [`movie/{movie_id}/reviews`](https://developer.themoviedb.org/reference/movie-reviews))
+    - Рецензии (использовать [`/movie/{movie_id}/reviews`](https://developer.themoviedb.org/reference/movie-reviews))
 
 3. **Избранное**
-    - Возможность добавлять/удалять фильмы в избранное (хранить в `localStorage` или через запрос [`account/{account_id}/favorite`](https://developer.themoviedb.org/reference/account-add-favorite))
-    - Отображение списка избранных фильмов (брать из `localStorage` или через запрос [`account/{account_id}/favorite/movies`](https://developer.themoviedb.org/reference/account-get-favorites))
+    - Возможность добавлять/удалять фильмы в избранное (хранить в `localStorage` или через запрос [`/account/{account_id}/favorite`](https://developer.themoviedb.org/reference/account-add-favorite))
+    - Отображение списка избранных фильмов (брать из `localStorage` или через запрос [`/account/{account_id}/favorite/movies`](https://developer.themoviedb.org/reference/account-get-favorites))
 
 ### Дополнительные функции (по желанию):
 - Регистрация/авторизация (можно mock-реализация)
@@ -39,7 +43,6 @@
 - Тесты на компоненты
 - Storybook с компонентами и документациями
 - Генерация API из [Swagger](https://developer.themoviedb.org/openapi)
-
 
 ## Дизайн
 Можно использовать:
