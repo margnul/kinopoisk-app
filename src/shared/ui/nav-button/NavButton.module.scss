@@ -1,0 +1,17 @@
+.navlink {
+  font-size: 1rem;
+  color: white;
+  opacity: 0.5;
+  text-decoration: none;
+
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &.active {
+    text-decoration: underline;
+    opacity: 1;
+  }
+}

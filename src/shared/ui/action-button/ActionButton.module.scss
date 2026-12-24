@@ -1,0 +1,53 @@
+.button {
+  color: #8b8b8e;
+  background-color: transparent;
+  margin: 0;
+  padding: 10px;
+  height: 54px;
+  min-width: 54px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  box-sizing: border-box;
+
+  transition: background-color 0.2s;
+
+  &:hover {
+    cursor: pointer;
+    background-color: #454546;
+  }
+
+  svg {
+    opacity: 0.5;
+  }
+}
+
+.ghost {
+  border: none;
+}
+
+.bordered {
+  border: 1px solid #8b8b8e;
+}
+
+.filled {
+  color: white;
+  background-color: #ed0a32;
+  border: none;
+
+  svg {
+    opacity: 1;
+  }
+
+  &:hover {
+    background-color: #a9001f;
+  }
+}
+
+.text-content {
+  padding-inline: 24px;
+  padding-block: 18px;
+}

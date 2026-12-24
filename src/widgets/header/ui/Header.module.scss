@@ -1,0 +1,27 @@
+.nav {
+  display: flex;
+  flex-direction: row;
+  gap: 3rem;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  padding-block: 32px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav_links {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
+}
