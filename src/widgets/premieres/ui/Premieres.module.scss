@@ -1,0 +1,54 @@
+.film_promo_wrapper {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  gap: 2rem;
+}
+
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  & > *:nth-child(1) {
+    z-index: 10;
+    position: relative;
+  }
+
+  & > *:nth-child(2) {
+    z-index: 9;
+    transform: scale(0.75);
+    margin-left: -100px;
+    filter: blur(0.3vw);
+    user-select: none;
+  }
+
+  & > *:nth-child(3) {
+    z-index: 8;
+    margin-left: -150px;
+    transform: scale(0.57);
+    filter: blur(0.3vw);
+    user-select: none;
+  }
+}
+
+.text_block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  text-align: start;
+  gap: 1rem;
+
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+  }
+
+  p {
+    color: #8b8b8b;
+    margin-bottom: 2rem;
+  }
+}
