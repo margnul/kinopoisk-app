@@ -1,11 +1,15 @@
+import { FilmCatalog } from '@/widgets/film-catalog';
 import { Premieres } from '@/widgets/premieres';
+import { Selections } from '@/widgets/selections';
 
-const MainPage = () => {
+export const MainPage = () => {
   return (
     <>
       <Premieres />
+
+      <FilmCatalog />
+
+      <Selections />
     </>
   );
 };
-
-export { MainPage };
