@@ -1,0 +1,65 @@
+.carousel {
+  position: relative;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  margin-top: 0;
+}
+
+.wrapper {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+
+  > * {
+    flex: 0 0
+      calc((100% - (var(--visible-count) - 1) * 20px) / var(--visible-count));
+    min-width: 0;
+  }
+}
+
+.arrow {
+  background-color: transparent;
+  border: none;
+  width: 20px;
+  height: 40px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: opacity 0.2s ease-in-out;
+
+  &.arrow_disabled {
+    opacity: 0;
+    cursor: default;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.right_arrow {
+  position: absolute;
+  right: -1rem;
+  top: 43%;
+  transform: translateX(50%);
+  cursor: pointer;
+}
+
+.left_arrow {
+  position: absolute;
+  left: -1rem;
+  top: 43%;
+  transform: translateX(-50%);
+  cursor: pointer;
+}

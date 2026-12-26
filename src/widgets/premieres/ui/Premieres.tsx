@@ -1,7 +1,7 @@
 import coverTemplate1 from '@/shared/assets/images/film-covers/coverTemplate1.png';
 import coverTemplate2 from '@/shared/assets/images/film-covers/coverTemplate2.png';
 import coverTemplate3 from '@/shared/assets/images/film-covers/coverTemplate3.png';
-import { FilmPromo, type FilmPromoType } from '@/entities/film-promo';
+import { FilmPromo, type FilmPromoType } from '@/entities/film';
 import styles from './Premieres.module.scss';
 import { ActionButton } from '@/shared/ui/action-button';
 
@@ -33,7 +33,7 @@ const Premieres = () => {
   return (
     <div className={styles.film_promo_wrapper}>
       <div className={styles.text_block}>
-        <h2>Самые сочные премьеры кино — y вас дома</h2>
+        <h2>Самые сочные премьеры кино — у вас дома</h2>
         <p>
           Ежедневно пополняемая библиотека с лучшими фильмами и сериалами — в
           дубляже и оригинале. Целый месяц бесплатно!
