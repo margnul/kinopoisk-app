@@ -1,129 +1,52 @@
-import mockCover from '@/shared/assets/images/film-covers/coverTemplate4.png';
-import { FilmCard, type FilmCardType } from '@/entities/film';
-import { Carousel } from '@/shared/ui/carousel';
 import styles from './FilmCatalog.module.scss';
-
-const mockFilms: FilmCardType[] = [
-  {
-    id: '1',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-  {
-    id: '2',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-  {
-    id: '3',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-  {
-    id: '4',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-  {
-    id: '5',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-  {
-    id: '6',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-  {
-    id: '7',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-  {
-    id: '8',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-  {
-    id: '9',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-  {
-    id: '10',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-  {
-    id: '11',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-  {
-    id: '12',
-    title: 'Спасатели Малибу',
-    imgSrc: mockCover,
-    type: 'Фильм',
-    genre: 'Комедия, боевик',
-    rating: 5.6,
-  },
-];
+import { useGenreMovieList } from '@/shared/api';
+import { useMemo } from 'react';
+import { GenreCarousel } from './GenreCarousel';
 
 export const FilmCatalog = () => {
+  const { data, isLoading, isError, refetch } = useGenreMovieList();
+
+  const genresMap = useMemo(() => {
+    const map = new Map<number, string>();
+    for (const g of data?.genres ?? []) {
+      if (g.id !== undefined && g.name) {
+        map.set(g.id, g.name);
+      }
+    }
+    return map;
+  }, [data?.genres]);
+
+  const genres = (data?.genres ?? []).slice(0, 3);
+
   return (
     <section className={styles.catalog}>
       <h2>Каталог фильмов и сериалов</h2>
 
-      <Carousel
-        title="Комедии"
-        data={mockFilms}
-        renderItem={(film) => <FilmCard key={film.id} data={film} />}
-      />
+      {isLoading && <p>Загрузка категорий...</p>}
 
-      <Carousel
-        title="Драмы"
-        data={mockFilms}
-        renderItem={(film) => <FilmCard key={film.id} data={film} />}
-      />
+      {isError && (
+        <div>
+          <p>Не удалось загрузить список жанров.</p>
+          <button type="button" onClick={() => refetch()}>
+            Повторить
+          </button>
+        </div>
+      )}
 
-      <Carousel
-        title="Фэнтези"
-        data={mockFilms}
-        renderItem={(film) => <FilmCard key={film.id} data={film} />}
-      />
+      {genres.map((genre) => {
+        if (genre.id === undefined) return null;
+        const rawTitle = genre.name ?? '';
+        const title = rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1);
+
+        return (
+          <GenreCarousel
+            key={genre.id}
+            genreId={genre.id}
+            title={title}
+            genresMap={genresMap}
+          />
+        );
+      })}
     </section>
   );
 };

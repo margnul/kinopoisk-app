@@ -1,5 +1,4 @@
 .wrapper {
-  aspect-ratio: 1.1964;
   width: 100%;
   box-sizing: border-box;
   min-width: 0;
@@ -11,6 +10,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
+  aspect-ratio: 500 / 281;
+  background-color: rgb(37, 37, 37);
 
   img {
     width: 100%;
@@ -33,16 +34,17 @@
 }
 
 .text_about {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
   color: #8b8b8b;
   font-weight: 300;
 
   span:not(:first-child)::before {
     content: '•';
-    margin-right: 6px;
+    margin-inline: 6px;
   }
 }
 
@@ -50,4 +52,8 @@
   margin-top: 2px;
   font-weight: 600;
   font-size: 1.25rem;
+}
+
+.error_span {
+  text-align: center;
 }
