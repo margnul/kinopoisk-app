@@ -14,4 +14,7 @@ export default defineConfig([
       'fsd/segments-by-purpose': 'off',
     },
   },
+  {
+    ignores: ['./src/shared/api/generated/**'],
+  },
 ]);

@@ -1,35 +1,29 @@
-import coverTemplate1 from '@/shared/assets/images/film-covers/coverTemplate1.png';
-import coverTemplate2 from '@/shared/assets/images/film-covers/coverTemplate2.png';
-import coverTemplate3 from '@/shared/assets/images/film-covers/coverTemplate3.png';
+import { useMoviePopularList, getTmdbImageUrl } from '@/shared/api';
 import { FilmPromo, type FilmPromoType } from '@/entities/film';
-import styles from './Premieres.module.scss';
 import { ActionButton } from '@/shared/ui/action-button';
+import styles from './Premieres.module.scss';
 
-const mockFilms: FilmPromoType[] = [
-  {
-    id: '1',
-    title: 'Бесстыжие. 11 сезон. Финал',
-    tag: 'Премьера',
-    date: '12 декабря',
-    imgSrc: coverTemplate1,
-  },
-  {
-    id: '2',
-    title: 'Дом в лесу. 1 сезон',
-    tag: 'Премьера',
-    date: '12 декабря',
-    imgSrc: coverTemplate2,
-  },
-  {
-    id: '3',
-    title: 'Мегамозг. Мультфильм',
-    tag: 'Премьера',
-    date: '12 декабря',
-    imgSrc: coverTemplate3,
-  },
-];
+const formatReleaseDate = (date?: string) => {
+  if (!date) return '';
+  return new Date(date).toLocaleDateString('ru-RU', {
+    day: 'numeric',
+    month: 'long',
+  });
+};
 
 const Premieres = () => {
+  const { data, isLoading, isError, refetch } = useMoviePopularList();
+
+  const films: FilmPromoType[] = (data?.results ?? [])
+    .slice(0, 3)
+    .map((movie) => ({
+      id: String(movie.id),
+      title: movie.title ?? 'Без названия',
+      tag: 'Популярное',
+      date: formatReleaseDate(movie.release_date),
+      imgSrc: getTmdbImageUrl(movie.poster_path, 'w500'),
+    }));
+
   return (
     <div className={styles.film_promo_wrapper}>
       <div className={styles.text_block}>
@@ -43,7 +37,16 @@ const Premieres = () => {
         </ActionButton>
       </div>
       <div className={styles.container}>
-        {mockFilms.map((el, index) => (
+        {isLoading && <div>Загрузка...</div>}
+        {isError && (
+          <div>
+            <p>Не удалось загрузить фильмы.</p>
+            <button type="button" onClick={() => refetch()}>
+              Повторить
+            </button>
+          </div>
+        )}
+        {films.map((el, index) => (
           <FilmPromo key={el.id} filmData={el} isGreen={index === 1} />
         ))}
       </div>

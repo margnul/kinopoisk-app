@@ -11,6 +11,6 @@ export type FilmCardType = {
   title: string;
   imgSrc: string;
   type: string;
-  rating: number;
+  rating: number | null;
   genre: string;
 };
